@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Editar cita</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style2.css') }}">
+</head>
+<body>
+<div class="container">
+<h2>Editar cita</h2>
+<form method="POST">
+<label>Nombre del paciente</label>
+<input type="text" name="title" value="{{ appointment[1] }}" required>
+<label>Edad</label>
+<input type="number" name="age" value="{{ appointment[2] }}">
+<label>Género</label>
+<input type="text" name="gender" value="{{ appointment[3] }}">
+<label>Teléfono</label>
+<input type="text" name="phone" value="{{ appointment[4] }}">
+<label>Descripción</label>
+<textarea name="description">{{ appointment[5] }}</textarea>
+<button type="submit">Guardar cambios</button>
+</form>
+<a href="/appointments" class="volver">⬅ Volver</a>
+</div>
+</body>
+</html>

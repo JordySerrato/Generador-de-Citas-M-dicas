@@ -1,0 +1,43 @@
+body{
+    font-family: Arial;
+    background: #2c6a92;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+.container{
+    background: white;
+    padding: 30px;
+    border-radius: 10px;
+    width: 350px;
+}
+
+h2{
+    text-align: center;
+}
+
+form{
+    display: flex;
+    flex-direction: column;
+}
+
+input, textarea{
+    padding: 8px;
+    margin-bottom: 10px;
+}
+
+button{
+    padding: 10px;
+    background: #2c6a92;
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+
+.volver{
+    display: block;
+    text-align: center;
+    margin-top: 10px;
+}

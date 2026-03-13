@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Citas Médicas</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style5.css') }}">
+</head>
+<body>
+<div class="container">
+<h2>📋 Lista de Citas</h2>
+<table>
+<tr>
+<th>ID</th>
+<th>Paciente</th>
+<th>Edad</th>
+<th>Genero</th>
+<th>Telefono</th>
+<th>Descripción</th>
+{% if session.role == "admin" %}
+<th>Acciones</th>
+{% endif %}
+</tr>
+{% for cita in appointments %}
+<tr>
+<td>{{ cita.id }}</td>
+<td>{{ cita.patient_name }}</td>
+<td>{{ cita.age }}</td>
+<td>{{ cita.gender }}</td>
+<td>{{ cita.phone }}</td>
+<td>{{ cita.description }}</td>
+{% if session.role == "admin" %}
+<td>
+<a href="/edit_appointment/{{ cita.id }}" class="btn edit">Editar</a>
+<a href="/delete_appointment/{{ cita.id }}" 
+class="btn delete"
+onclick="return confirm('¿Seguro que deseas eliminar esta cita?')">
+Eliminar
+</a>
+</td>
+{% endif %}
+</tr>
+{% endfor %}
+</table>
+<br>
+{% if session.role == "admin" %}
+<a href="/add_appointment" class="btn add">➕ Nueva Cita</a>
+{% endif %}
+<a href="/dashboard" class="btn back">⬅ Volver al Dashboard</a>
+</div>
+</body>
+</html>

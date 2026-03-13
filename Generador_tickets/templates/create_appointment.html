@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style4.css') }}">
+<title>Crear Cita</title>
+</head>
+<body>
+{% with messages = get_flashed_messages() %}
+{% if messages %}
+<div class="alert">
+{% for message in messages %}
+<p>{{ message }}</p>
+{% endfor %}
+</div>
+{% endif %}
+{% endwith %}
+<div class="container">
+<h2>📝 Crear Nueva Cita</h2>
+<form method="POST">
+<input type="text" name="title" placeholder="Nombre del paciente" required>
+<input type="number" name="age" placeholder="Edad">
+<select name="gender">
+<option value="">Selecciona el género</option>
+<option>Masculino</option>
+<option>Femenino</option>
+</select>
+<input type="text" name="phone" placeholder="Teléfono">
+<textarea name="description" placeholder="Motivo de la cita"></textarea>
+<button type="submit">Agregar Cita</button>
+</form>
+<a href="/appointments" class="volver">⬅ Volver</a>
+</div>
+</body>
+</html>

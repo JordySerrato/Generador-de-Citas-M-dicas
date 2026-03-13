@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Generador de Tickets</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/login.css') }}">
+</head>
+<body>
+    <div class="main">
+        <div class="left">
+            <img src="{{ url_for('static', filename='screenshots/2.png') }}" alt="Ensalud">
+        </div>
+        <div class="right">
+            <h1>🎫 Generador de Tickets</h1>
+            <p>Bienvenido al sistema</p>
+            <a href="{{ url_for('login') }}" class="btn">Iniciar Sesión</a>
+            <a href="{{ url_for('register') }}" class="btn register">Registrarse</a>
+        </div>
+    </div>
+</body>
+</html>
